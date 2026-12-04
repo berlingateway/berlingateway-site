@@ -409,8 +409,9 @@
     .cand-facts dd { margin:2px 0 0; color:var(--ink); font-weight:700; overflow-wrap:anywhere; }
     .cand-facts .wide { grid-column:1 / -1; }
     .cand-steps { display:flex; margin:0; padding:0; list-style:none; }
-    .cand-steps li { flex:1; min-width:0; overflow-wrap:normal; hyphens:manual; position:relative; padding-top:20px; color:var(--muted); font-size:.74rem; text-align:center; }
-    .cand-steps .cand-step-label { hyphens:none; }
+    .cand-steps li { flex:1; min-width:0; overflow-wrap:anywhere; hyphens:manual; position:relative; padding-top:20px; color:var(--muted); font-size:.68rem; text-align:center; }
+    .cand-steps .cand-step-label { hyphens:manual; }
+    .cand-steps li:first-child { flex:1.4; }
     .cand-steps li::before { content:""; position:absolute; top:4px; left:50%; width:12px; height:12px; background:var(--line); border-radius:50%; transform:translateX(-50%); z-index:1; }
     .cand-steps li::after { content:""; position:absolute; top:9px; left:-50%; width:100%; height:2px; background:var(--line); }
     .cand-steps li:first-child::after { display:none; }
@@ -454,7 +455,7 @@
     .cand-need p { margin:0 0 14px; color:var(--muted); }
     .cand-need form { display:flex; flex-wrap:wrap; gap:10px; }
     .cand-need input { flex:1; min-width:160px; padding:12px; font:inherit; border:1px solid var(--line); border-radius:6px; }
-    @media (max-width:520px) { .cand-steps li { min-width:0; overflow-wrap:anywhere; hyphens:manual; text-align:center; font-size:.68rem; } .cand-steps .cand-step-label { hyphens:manual; } .cand-steps li:first-child { flex:1.4; } .cand-scroll table { font-size:.84rem; } .cand-scroll th, .cand-scroll td { box-sizing:border-box; min-width:116px; padding:9px 8px; overflow-wrap:anywhere; hyphens:auto; } .cand-scroll th:first-child { min-width:84px; max-width:84px; } .cand-dlg-in { padding:16px; } }
+    @media (max-width:520px) { .cand-scroll table { font-size:.84rem; } .cand-scroll th, .cand-scroll td { box-sizing:border-box; min-width:116px; padding:9px 8px; overflow-wrap:anywhere; hyphens:auto; } .cand-scroll th:first-child { min-width:84px; max-width:84px; } .cand-dlg-in { padding:16px; } }
     @media (max-width:800px) { .cand-filter .cand-count { margin-left:0; width:100%; } .cand-bar .btn { flex:1; } }
 
     @media (max-width: 960px) {

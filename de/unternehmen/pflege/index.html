@@ -410,6 +410,7 @@
     .cand-facts .wide { grid-column:1 / -1; }
     .cand-steps { display:flex; margin:0; padding:0; list-style:none; }
     .cand-steps li { flex:1; min-width:0; overflow-wrap:normal; hyphens:manual; position:relative; padding-top:20px; color:var(--muted); font-size:.74rem; text-align:center; }
+    .cand-steps .cand-step-label { hyphens:none; }
     .cand-steps li::before { content:""; position:absolute; top:4px; left:50%; width:12px; height:12px; background:var(--line); border-radius:50%; transform:translateX(-50%); z-index:1; }
     .cand-steps li::after { content:""; position:absolute; top:9px; left:-50%; width:100%; height:2px; background:var(--line); }
     .cand-steps li:first-child::after { display:none; }
@@ -453,7 +454,7 @@
     .cand-need p { margin:0 0 14px; color:var(--muted); }
     .cand-need form { display:flex; flex-wrap:wrap; gap:10px; }
     .cand-need input { flex:1; min-width:160px; padding:12px; font:inherit; border:1px solid var(--line); border-radius:6px; }
-    @media (max-width:520px) { .cand-steps li { font-size:.72rem; } .cand-steps li:first-child { flex:1.1; } .cand-scroll table { font-size:.84rem; } .cand-scroll th, .cand-scroll td { box-sizing:border-box; min-width:116px; padding:9px 8px; overflow-wrap:anywhere; hyphens:auto; } .cand-scroll th:first-child { min-width:84px; max-width:84px; } .cand-dlg-in { padding:16px; } }
+    @media (max-width:520px) { .cand-steps li { min-width:0; overflow-wrap:anywhere; hyphens:manual; text-align:center; font-size:.68rem; } .cand-steps .cand-step-label { hyphens:manual; } .cand-steps li:first-child { flex:1.4; } .cand-scroll table { font-size:.84rem; } .cand-scroll th, .cand-scroll td { box-sizing:border-box; min-width:116px; padding:9px 8px; overflow-wrap:anywhere; hyphens:auto; } .cand-scroll th:first-child { min-width:84px; max-width:84px; } .cand-dlg-in { padding:16px; } }
     @media (max-width:800px) { .cand-filter .cand-count { margin-left:0; width:100%; } .cand-bar .btn { flex:1; } }
 
     @media (max-width: 960px) {
@@ -737,7 +738,7 @@
           <div class="wide"><dt>Status</dt><dd>Unterlagen werden geprüft</dd></div>
         </dl>
         <div class="cand-route"><span class="cand-label">Werdegang</span><strong>Praktika während der Ausbildung (2020 bis 2022); danach Einsätze in der häuslichen Pflege (kein Arbeitszeugnis)</strong></div>
-        <ol class="cand-steps" aria-label="Anerkennungsstand"><li class="done">Ausbildung abgeschlossen</li><li class="next">Anerkennung</li><li class="">Berufs&shy;erlaubnis</li><li class="">Start</li></ol>
+        <ol class="cand-steps" aria-label="Anerkennungsstand"><li class="done">Ausbildung abgeschlossen</li><li class="next"><span class="cand-step-label">Aner&shy;kennung</span></li><li class="">Berufs&shy;erlaubnis</li><li class="">Start</li></ol>
         <div class="cand-when"><strong>Passt zu Ihrer Einrichtung, wenn …</strong><br>Sie eine Pflegekraft mit abgeschlossener Ausbildung, breiter Praxis aus der Ausbildung und B1-Deutsch kennenlernen möchten und den Weg bis zur Anerkennung begleiten können.</div>
         <span class="cand-fit" data-fit hidden>Passt zu Ihrem Anerkennungsweg</span>
         <details class="cand-more"><summary>Profil ansehen</summary>
@@ -764,7 +765,7 @@
           <div class="wide"><dt>Status</dt><dd>Unterlagen geprüft</dd></div>
         </dl>
         <div class="cand-route"><span class="cand-label">Werdegang</span><strong>Klinische Praktika im Studium (2023 bis 2026); keine Berufserfahrung nach dem Abschluss</strong></div>
-        <ol class="cand-steps" aria-label="Anerkennungsstand"><li class="done">Ausbildung abgeschlossen</li><li class="next">Anerkennung</li><li class="">Berufs&shy;erlaubnis</li><li class="">Start</li></ol>
+        <ol class="cand-steps" aria-label="Anerkennungsstand"><li class="done">Ausbildung abgeschlossen</li><li class="next"><span class="cand-step-label">Aner&shy;kennung</span></li><li class="">Berufs&shy;erlaubnis</li><li class="">Start</li></ol>
         <div class="cand-when"><strong>Passt zu Ihrer Einrichtung, wenn …</strong><br>Sie eine Pflegekraft mit frischem Bachelor-Abschluss und breiter klinischer Praxis aus dem Studium kennenlernen möchten und den Weg bis zur Anerkennung und zum Sprachaufbau begleiten können.</div>
         <span class="cand-fit" data-fit hidden>Passt zu Ihrem Anerkennungsweg</span>
         <details class="cand-more"><summary>Profil ansehen</summary>
@@ -791,7 +792,7 @@
           <div class="wide"><dt>Status</dt><dd>Anerkennungsantrag in Berlin gestellt, Entscheidung steht aus</dd></div>
         </dl>
         <div class="cand-route"><span class="cand-label">Werdegang</span><strong>Ausbildung mit klinischen Einsätzen (Intensivstation, Chirurgie, Pädiatrie, Notaufnahme, Psychiatrie) → Praktika Notaufnahme, Altenheim, humanitäre Pflege</strong></div>
-        <ol class="cand-steps" aria-label="Anerkennungsstand"><li class="done">Ausbildung abgeschlossen</li><li class="next">Anerkennung</li><li class="">Berufs&shy;erlaubnis</li><li class="">Start</li></ol>
+        <ol class="cand-steps" aria-label="Anerkennungsstand"><li class="done">Ausbildung abgeschlossen</li><li class="next"><span class="cand-step-label">Aner&shy;kennung</span></li><li class="">Berufs&shy;erlaubnis</li><li class="">Start</li></ol>
         <div class="cand-when"><strong>Passt zu Ihrer Einrichtung, wenn …</strong><br>Sie eine Pflegekraft mit abgeschlossener Ausbildung, breiter klinischer Praxis und laufendem Anerkennungsverfahren in Berlin kennenlernen möchten und den Weg bis zur Anerkennung begleiten können.</div>
         <span class="cand-fit" data-fit hidden>Passt zu Ihrem Anerkennungsweg</span>
         <details class="cand-more"><summary>Profil ansehen</summary>
@@ -817,7 +818,7 @@
           <div class="wide"><dt>Status</dt><dd>Unterlagen geprüft</dd></div>
         </dl>
         <div class="cand-route"><span class="cand-label">Werdegang</span><strong>Staatsdiplom Krankenpflege → Einsatz in der Blutreinigung (öffentliches Krankenhaus) → Hämodialyse-Pflege in einer Dialyseklinik</strong></div>
-        <ol class="cand-steps" aria-label="Anerkennungsstand"><li class="done">Ausbildung abgeschlossen</li><li class="next">Anerkennung</li><li class="">Berufs&shy;erlaubnis</li><li class="">Start</li></ol>
+        <ol class="cand-steps" aria-label="Anerkennungsstand"><li class="done">Ausbildung abgeschlossen</li><li class="next"><span class="cand-step-label">Aner&shy;kennung</span></li><li class="">Berufs&shy;erlaubnis</li><li class="">Start</li></ol>
         <div class="cand-when"><strong>Passt zu Ihrer Einrichtung, wenn …</strong><br>Sie eine Pflegekraft mit Diplom und praktischer Erfahrung in der Dialysepflege kennenlernen möchten und den Weg bis zur Anerkennung sowie den Sprachaufbau begleiten können.</div>
         <span class="cand-fit" data-fit hidden>Passt zu Ihrem Anerkennungsweg</span>
         <details class="cand-more"><summary>Profil ansehen</summary>
@@ -869,7 +870,7 @@
           <div class="wide"><dt>Status</dt><dd>Unterlagen werden geprüft</dd></div>
         </dl>
         <div class="cand-route"><span class="cand-label">Werdegang</span><strong>Bachelor Krankenpflege → Dialysepflege in den Philippinen und den Vereinigten Arabischen Emiraten, zuletzt mit Leitungsaufgaben</strong></div>
-        <ol class="cand-steps" aria-label="Anerkennungsstand"><li class="done">Ausbildung abgeschlossen</li><li class="next">Anerkennung</li><li class="">Berufs&shy;erlaubnis</li><li class="">Start</li></ol>
+        <ol class="cand-steps" aria-label="Anerkennungsstand"><li class="done">Ausbildung abgeschlossen</li><li class="next"><span class="cand-step-label">Aner&shy;kennung</span></li><li class="">Berufs&shy;erlaubnis</li><li class="">Start</li></ol>
         <div class="cand-when"><strong>Passt zu Ihrer Einrichtung, wenn …</strong><br>Sie eine erfahrene Pflegekraft mit Schwerpunkt Dialyse und Leitungserfahrung kennenlernen möchten und den Weg bis zur Anerkennung und zum Deutschniveau B2 begleiten können.</div>
         <span class="cand-fit" data-fit hidden>Passt zu Ihrem Anerkennungsweg</span>
         <details class="cand-more"><summary>Profil ansehen</summary>
@@ -919,7 +920,7 @@
           <div class="wide"><dt>Status</dt><dd>Vorstellung nur nach Einwilligung</dd></div>
         </dl>
         <div class="cand-route"><span class="cand-label">Werdegang</span><strong>Klinische Praktika im Studium (Notaufnahme, Intensivstation, Innere Medizin, Chirurgie, Psychiatrie)</strong></div>
-        <ol class="cand-steps" aria-label="Anerkennungsstand"><li class="done">Abschluss</li><li class="done">Erlaubnis Jordanien</li><li class="done">Defizitbescheid</li><li class="next">Kenntnisprüfung</li><li class="">Start</li></ol>
+        <ol class="cand-steps" aria-label="Anerkennungsstand"><li class="done">Abschluss</li><li class="done">Erlaubnis Jordanien</li><li class="done"><span class="cand-step-label">Defizit&shy;bescheid</span></li><li class="next"><span class="cand-step-label">Kenntnis&shy;prüfung</span></li><li class="">Start</li></ol>
         <div class="cand-when"><strong>Passt zu Ihrer Einrichtung, wenn …</strong><br>Sie eine Stelle in Hessen mit Kenntnisprüfung anbieten.</div>
         <span class="cand-fit" data-fit hidden>Passt zu Ihrem Anerkennungsweg</span>
         <details class="cand-more"><summary>Profil ansehen</summary>
@@ -945,8 +946,7 @@
           <div class="wide"><dt>Anerkennungsweg</dt><dd>Kenntnisprüfung bevorzugt; Anpassungslehrgang möglich</dd></div>
           <div class="wide"><dt>Ziel</dt><dd>Stelle im Krankenhaus oder in der stationären Pflege in Bayern</dd></div>
         </dl>
-        <div class="cand-route"><span class="cand-label">Ziel</span><strong>Stelle im Krankenhaus oder in der stationären Pflege in Bayern</strong></div>
-        <ol class="cand-steps" aria-label="Anerkennungsstand"><li class="done">Feststellungsbescheid</li><li class="next">Kenntnisprüfung bevorzugt; Anpassungslehrgang möglich</li><li class="">Anerkennung</li><li class="">Arbeitsvertrag</li><li class="">Einreise</li></ol>
+        <ol class="cand-steps" aria-label="Anerkennungsstand"><li class="done"><span class="cand-step-label">Feststellungs&shy;bescheid</span></li><li class="next"><span class="cand-step-label">Kenntnis&shy;prüfung</span></li><li class=""><span class="cand-step-label">Aner&shy;kennung</span></li><li class=""><span class="cand-step-label">Arbeits&shy;vertrag</span></li><li class="">Einreise</li></ol>
         <div class="cand-when"><strong>Einreise</strong><br>Einreise nach Anerkennung und Arbeitsvertrag, abhängig vom Visumverfahren</div>
         <span class="cand-fit" data-fit hidden>Passt zu Ihrem Anerkennungsweg</span>
         <details class="cand-more"><summary>Profil ansehen</summary>

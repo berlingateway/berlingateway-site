@@ -433,6 +433,22 @@
     .contact .section-intro { color: #dce6ef; }
     .contact .btn--outline { color: var(--white); border-color: #bfcbd8; }
     .contact-note { margin: 22px 0 0; color: #dce6ef; font-size: .95rem; }
+    .topbar__contacts { display:flex; align-items:center; flex-wrap:wrap; gap:0 14px; }
+    .topbar__contacts a { display:inline-flex; align-items:center; min-height:44px; }
+    .hero-contact-person { margin:16px 0 2px; color:#dce8f1; font-weight:700; }
+    .hero-email-link { display:inline-flex; align-items:center; min-height:44px; color:#fff; text-decoration:underline; }
+    .process-strip { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 22px; padding:14px 18px; color:var(--navy); background:var(--white); border:1px solid var(--line); border-radius:10px; }
+    .process-strip > span:not(.process-strip__arrow) { font-weight:700; }
+    .process-strip__arrow { color:var(--gold-dark); font-weight:800; }
+    .contact-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 22px; margin:22px 0; }
+    .contact-details p, .contact-details__email { margin:0; color:#dce6ef; }
+    .contact-details a { color:#fff; }
+    .contact-details__link { display:inline-flex; align-items:center; min-height:44px; overflow-wrap:anywhere; }
+    .contact-details__email { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
+    .contact-details__whatsapp { font-size:.88rem; }
+    .contact-copy-btn { min-height:44px; padding:8px 12px; color:var(--navy); background:var(--white); border:1px solid #bfcbd8; border-radius:6px; font:inherit; font-weight:700; cursor:pointer; }
+    #contactCopyStatus { min-height:24px; color:#fff; font-size:.88rem; }
+    .mobile-contact-bar { display:none; }
 
 
 
@@ -549,6 +565,19 @@
       .status-step { min-height: auto; padding: 18px; }
       .pipeline-card { min-height: auto; }
     }
+    @media (max-width: 800px) {
+      .topbar__contacts { justify-content:center; width:100%; gap:0 12px; font-size:.76rem; }
+      .contact-details { grid-template-columns:1fr; gap:8px; }
+      .process-strip { align-items:flex-start; flex-direction:column; gap:4px; }
+      .process-strip__arrow { margin-left:8px; transform:rotate(90deg); }
+    }
+    @media (max-width: 768px) {
+      body { padding-bottom:calc(69px + env(safe-area-inset-bottom)); }
+      .mobile-contact-bar { position:fixed; right:0; bottom:0; left:0; z-index:20; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:var(--white); border-top:1px solid var(--line); box-shadow:0 -6px 24px rgba(11,31,58,.14); }
+      .mobile-contact-bar .btn { min-height:48px; width:100%; padding:8px 10px; }
+      .mobile-contact-bar .btn--outline { color:var(--navy); border:2px solid var(--navy); }
+      #candBar { bottom:calc(69px + env(safe-area-inset-bottom)); }
+    }
     @media (max-width: 520px) {
       .container { width: min(100% - 28px, 1120px); }
       body { font-size: 16px; }
@@ -583,7 +612,10 @@
 <body>
   <div class="topbar">
     <div class="container topbar__inner">
-      <a href="mailto:recruitment@berlingateway.de">✉ recruitment@berlingateway.de</a>
+      <div class="topbar__contacts">
+        <a href="mailto:recruitment@berlingateway.de">✉ recruitment@berlingateway.de</a>
+        <a href="tel:+4917684158311">Tel. 0176 84158311</a>
+      </div>
       <span>Berlin Gateway — Pflege Arbeitgeberportal</span>
     </div>
   </div>
@@ -604,11 +636,13 @@
         <div>
           <span class="eyebrow">Pflege-Recruiting für Pflegeheime und Krankenhäuser</span>
           <h1>Pflegekräfte aus dem Ausland rekrutieren: Bedarf strukturiert klären</h1>
-          <p class="lead">Wir klären mit Ihnen Einsatzbereich, Anzahl, Standort, gewünschten Start und zentrale Anforderungen. Danach ordnen wir mögliche Pflegeprofile ein; Grundlage ist der jeweilige Informations- und Dokumentenstand. Auswahl und Einstellung entscheiden Sie.</p>
+          <p class="lead">Lernen Sie passende Pflegekräfte aus dem Ausland kennen. Wir begleiten die Abstimmung mit Ihrer Einrichtung und koordinieren die nächsten Schritte zur Anerkennung und Einreise.</p>
           <div class="hero__ctas">
-            <a class="btn btn--primary" href="#kontakt">Pflegeprofile anfragen</a>
-            <a class="btn btn--outline" href="#kontakt">Personalbedarf besprechen</a>
+            <a class="btn btn--primary" href="#pipeline">Profile ansehen</a>
+            <a class="btn btn--outline" href="tel:+4917684158311">Jetzt anrufen: 0176 84158311</a>
           </div>
+          <p class="hero-contact-person">Ansprechpartner: Gulamalla Elayis · Berlin Gateway</p>
+          <a class="hero-email-link" href="mailto:recruitment@berlingateway.de?subject=Anfrage%20Pflegefachkr%C3%A4fte%20aus%20dem%20Ausland&amp;body=Guten%20Tag%2C%0D%0A%0D%0Awir%20interessieren%20uns%20f%C3%BCr%20Ihre%20internationalen%20Pflegeprofile.%0D%0A%0D%0AEinrichtung%3A%0D%0AStandort%3A%0D%0APersonalbedarf%3A%0D%0AGew%C3%BCnschter%20Start%3A%0D%0AInteressante%20Profilnummern%20%28falls%20vorhanden%29%3A%0D%0APassende%20Profile%20f%C3%BCr%20uns%3A%20Anerkennung%20vorhanden%20%2F%20Anpassungslehrgang%20%2F%20Kenntnispr%C3%BCfung%20%2F%20noch%20offen%0D%0A%0D%0AWir%20freuen%20uns%20auf%20ein%20pers%C3%B6nliches%20Gespr%C3%A4ch.%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen">E-Mail schreiben</a>
         </div>
         <aside class="hero-panel">
           <strong>Für Einrichtungen mit konkretem Personalbedarf</strong>
@@ -620,6 +654,13 @@
     <section class="section section--mist" id="pipeline">
   <div class="container">
     <span class="eyebrow">Kandidatenbereich Pflege</span>
+    <div class="process-strip" aria-label="Ablauf in fünf Schritten">
+      <span>1. Pflegeprofil auswählen</span><span class="process-strip__arrow" aria-hidden="true">→</span>
+      <span>2. Kandidaten kennenlernen</span><span class="process-strip__arrow" aria-hidden="true">→</span>
+      <span>3. Einstellung und Anerkennungsweg abstimmen</span><span class="process-strip__arrow" aria-hidden="true">→</span>
+      <span>4. Einreise vorbereiten</span><span class="process-strip__arrow" aria-hidden="true">→</span>
+      <span>5. Arbeitsaufnahme</span>
+    </div>
     <h2>Pflegekräfte mit B2 und Defizitbescheid kennenlernen</h2>
     <p class="section-intro">Sie suchen internationale Pflegekräfte und können einen Anerkennungsweg unterstützen? Diese Profile zeigen Erfahrung, Sprachnachweis und Anerkennungsweg. Kontakt und Vermittlung laufen ausschließlich über Berlin Gateway.</p>
     <p class="cand-stand" style="color:var(--muted);font-size:.9rem;">Stand der Profile: Dezember 2026</p>
@@ -634,8 +675,20 @@
       <span class="cand-count" id="candCount" aria-live="polite"></span>
     </div>
 
+    <div class="cand-filter cand-filter--land" role="group" hidden aria-label="Bundesland">
+      <strong>Bundesland:</strong>
+      <button type="button" class="cand-chip" data-land-filter="alle" aria-pressed="true">Alle</button>
+      <button type="button" class="cand-chip" data-land-filter="Sachsen-Anhalt" aria-pressed="false">Sachsen-Anhalt</button>
+      <button type="button" class="cand-chip" data-land-filter="Nordrhein-Westfalen" aria-pressed="false">Nordrhein-Westfalen</button>
+      <button type="button" class="cand-chip" data-land-filter="Niedersachsen" aria-pressed="false">Niedersachsen</button>
+      <button type="button" class="cand-chip" data-land-filter="Schleswig-Holstein" aria-pressed="false">Schleswig-Holstein</button>
+      <button type="button" class="cand-chip" data-land-filter="Berlin" aria-pressed="false">Berlin</button>
+      <button type="button" class="cand-chip" data-land-filter="Bayern" aria-pressed="false">Bayern</button>
+      <button type="button" class="cand-chip" data-land-filter="Hessen" aria-pressed="false">Hessen</button>
+    </div>
+
     <div class="cand-grid" id="candGrid">
-      <article class="cand-card" data-code="BG-PFK-001" data-weg="lehrgang" data-exp="über 7 Jahre" data-route="Intensivstation Frauen → Aufnahmebereich" data-lang="telc B2" data-bescheid="Sachsen-Anhalt" data-wegtext="Anpassungslehrgang, 10 Monate (720 h + 900 h)" data-vor="Anpassungslehrgang in Sachsen-Anhalt, davon 500 h stationäre Langzeitpflege. Danach Berufserlaubnis.">
+      <article class="cand-card" data-code="BG-PFK-001" data-land="Sachsen-Anhalt" data-weg="lehrgang" data-exp="über 7 Jahre" data-route="Intensivstation Frauen → Aufnahmebereich" data-lang="telc B2" data-bescheid="Sachsen-Anhalt" data-wegtext="Anpassungslehrgang, 10 Monate (720 h + 900 h)" data-vor="Anpassungslehrgang in Sachsen-Anhalt, davon 500 h stationäre Langzeitpflege. Danach Berufserlaubnis.">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--female" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="9" r="3.4" fill="#b8902a"/><circle class="cand-avatar__silhouette" cx="22" cy="17" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M10 39c.8-7.4 5.4-11.5 12-11.5s11.2 4.1 12 11.5v1H10z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">A. S. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">weiblich · Ägypten</p></div></div><div class="cand-code">BG-PFK-001</div><h3>Intensivstation-Erfahrung · telc B2 · Lehrgang 10 Monate</h3><p class="cand-sub">Pflegefachkraft aus Ägypten, Intensivstation und Aufnahmebereich</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-001" aria-pressed="false" hidden>Vormerken</button></div>
         <dl class="cand-facts">
@@ -657,7 +710,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-001">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-002" data-weg="lehrgang pruefung" data-exp="5 Jahre" data-route="Chirurgie → Innere Medizin → Notaufnahme" data-lang="Goethe B2" data-bescheid="Nordrhein-Westfalen" data-wegtext="Lehrgang 320 h + 280 h oder Kenntnisprüfung" data-vor="Anpassungslehrgang (auch modularisiert möglich) oder Kenntnisprüfung. Danach Berufserlaubnis.">
+      <article class="cand-card" data-code="BG-PFK-002" data-land="Nordrhein-Westfalen" data-weg="lehrgang pruefung" data-exp="5 Jahre" data-route="Chirurgie → Innere Medizin → Notaufnahme" data-lang="Goethe B2" data-bescheid="Nordrhein-Westfalen" data-wegtext="Lehrgang 320 h + 280 h oder Kenntnisprüfung" data-vor="Anpassungslehrgang (auch modularisiert möglich) oder Kenntnisprüfung. Danach Berufserlaubnis.">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--male" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="14" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M9 39c.8-7.8 5.1-12 13-12s12.2 4.2 13 12v1H9z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">T. H. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">männlich · Ägypten</p></div></div><div class="cand-code">BG-PFK-002</div><h3>Notaufnahme-Erfahrung · Goethe B2 · Weg flexibel</h3><p class="cand-sub">Krankenpfleger aus Ägypten, Notaufnahme</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-002" aria-pressed="false" hidden>Vormerken</button></div>
         <dl class="cand-facts">
@@ -679,7 +732,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-002">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-003" data-weg="lehrgang" data-exp="über 20 Jahre" data-route="Innere Medizin → Kinderabteilung" data-lang="telc B2" data-bescheid="Niedersachsen" data-wegtext="Anpassungslehrgang, 18 Monate (gewählt)" data-vor="Anpassungslehrgang, 18 Monate. Danach Berufserlaubnis.">
+      <article class="cand-card" data-code="BG-PFK-003" data-land="Niedersachsen" data-weg="lehrgang" data-exp="über 20 Jahre" data-route="Innere Medizin → Kinderabteilung" data-lang="telc B2" data-bescheid="Niedersachsen" data-wegtext="Anpassungslehrgang, 18 Monate (gewählt)" data-vor="Anpassungslehrgang, 18 Monate. Danach Berufserlaubnis.">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--female" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="9" r="3.4" fill="#b8902a"/><circle class="cand-avatar__silhouette" cx="22" cy="17" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M10 39c.8-7.4 5.4-11.5 12-11.5s11.2 4.1 12 11.5v1H10z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">H. E. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">weiblich · Ägypten</p></div></div><div class="cand-code">BG-PFK-003</div><h3>Über 20 Jahre Erfahrung · telc B2 · Anpassungslehrgang gewählt</h3><p class="cand-sub">Pflegefachkraft aus Ägypten, Innere Medizin und Kinderabteilung</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-003" aria-pressed="false" hidden>Vormerken</button></div>
         <dl class="cand-facts">
@@ -701,7 +754,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-003">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-004" data-weg="lehrgang pruefung" data-exp="über 2 Jahre" data-route="Rotation (Notaufnahme, Innere, OP, Pädiatrie) → Stroke ICU" data-lang="telc B2" data-bescheid="Niedersachsen" data-wegtext="Kenntnisprüfung oder Anpassungslehrgang, nach Wahl" data-vor="Kenntnisprüfung (u. a. drei Pflegesituationen in der stationären Langzeitpflege) oder Anpassungslehrgang. Danach Berufserlaubnis.">
+      <article class="cand-card" data-code="BG-PFK-004" data-land="Niedersachsen" data-weg="lehrgang pruefung" data-exp="über 2 Jahre" data-route="Rotation (Notaufnahme, Innere, OP, Pädiatrie) → Stroke ICU" data-lang="telc B2" data-bescheid="Niedersachsen" data-wegtext="Kenntnisprüfung oder Anpassungslehrgang, nach Wahl" data-vor="Kenntnisprüfung (u. a. drei Pflegesituationen in der stationären Langzeitpflege) oder Anpassungslehrgang. Danach Berufserlaubnis.">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--male" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="14" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M9 39c.8-7.8 5.1-12 13-12s12.2 4.2 13 12v1H9z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">A. A. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">männlich · Ägypten</p></div></div><div class="cand-code">BG-PFK-004</div><h3>Stroke ICU · telc B2 · Prüfung oder Lehrgang nach Wahl</h3><p class="cand-sub">Pflegefachkraft aus Ägypten, Stroke ICU</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-004" aria-pressed="false" hidden>Vormerken</button></div>
         <dl class="cand-facts">
@@ -722,7 +775,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-004">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-005" data-weg="lehrgang pruefung" data-exp="mehrjährig" data-route="Kinderkrankenhaus, Pädiatrie" data-lang="Goethe B2" data-bescheid="Schleswig-Holstein" data-wegtext="Kenntnisprüfung oder Anpassungslehrgang, nach Wahl" data-vor="Kenntnisprüfung oder Anpassungslehrgang. Danach Berufserlaubnis.">
+      <article class="cand-card" data-code="BG-PFK-005" data-land="Schleswig-Holstein" data-weg="lehrgang pruefung" data-exp="mehrjährig" data-route="Kinderkrankenhaus, Pädiatrie" data-lang="Goethe B2" data-bescheid="Schleswig-Holstein" data-wegtext="Kenntnisprüfung oder Anpassungslehrgang, nach Wahl" data-vor="Kenntnisprüfung oder Anpassungslehrgang. Danach Berufserlaubnis.">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--female" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="9" r="3.4" fill="#b8902a"/><circle class="cand-avatar__silhouette" cx="22" cy="17" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M10 39c.8-7.4 5.4-11.5 12-11.5s11.2 4.1 12 11.5v1H10z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">R. A. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">weiblich · Marokko</p></div></div><div class="cand-code">BG-PFK-005</div><h3>Pädiatrie-Erfahrung · Goethe B2 · Bescheid liegt vor</h3><p class="cand-sub">Krankenschwester aus Marokko, Pädiatrie</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-005" aria-pressed="false" hidden>Vormerken</button></div>
         <dl class="cand-facts">
@@ -744,7 +797,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-005">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-006" data-weg="lehrgang" data-exp="über 3 Jahre" data-route="Onkologie → OP und Anästhesie → Pädiatrie → Innere Medizin → Aufwachraum" data-lang="Goethe B2" data-bescheid="Nordrhein-Westfalen" data-wegtext="Anpassungslehrgang, 400 h + 320 h (gewählt)" data-vor="Anpassungslehrgang, 400 h Unterricht und 320 h Praxis (auch modularisiert möglich). Danach Berufserlaubnis.">
+      <article class="cand-card" data-code="BG-PFK-006" data-land="Nordrhein-Westfalen" data-weg="lehrgang" data-exp="über 3 Jahre" data-route="Onkologie → OP und Anästhesie → Pädiatrie → Innere Medizin → Aufwachraum" data-lang="Goethe B2" data-bescheid="Nordrhein-Westfalen" data-wegtext="Anpassungslehrgang, 400 h + 320 h (gewählt)" data-vor="Anpassungslehrgang, 400 h Unterricht und 320 h Praxis (auch modularisiert möglich). Danach Berufserlaubnis.">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--male" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="14" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M9 39c.8-7.8 5.1-12 13-12s12.2 4.2 13 12v1H9z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">M. G. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">männlich · Ägypten</p></div></div><div class="cand-code">BG-PFK-006</div><h3>Mehrjährige Rotation · Goethe B2 · Anpassungslehrgang gewählt</h3><p class="cand-sub">Pflegekraft aus Ägypten, Krankenpflege-Diplom · Wunsch: Krankenhaus in Nordrhein-Westfalen</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-006" aria-pressed="false" hidden>Vormerken</button></div>
         <dl class="cand-facts">
@@ -766,7 +819,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-006">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-007" data-weg="lehrgang pruefung" data-exp="Krankenpflege in einem Krankenhaus in Ägypten seit 2018; Arbeitszeugnis liegt vor" data-route="Krankenpflege in einem Krankenhaus in Ägypten, seit 2018 (Arbeitszeugnis liegt vor)" data-lang="B2-Prüfung abgelegt, Ergebnis ausstehend" data-bescheid="Bescheid des Landesamts liegt vor" data-wegtext="Anpassungslehrgang (bevorzugt) oder Kenntnisprüfung, laut Bescheid erforderlich" data-vor="Anpassungslehrgang (bevorzugt) oder Kenntnisprüfung, laut Bescheid erforderlich.">
+      <article class="cand-card" data-code="BG-PFK-007" data-land="" data-weg="lehrgang pruefung" data-exp="Krankenpflege in einem Krankenhaus in Ägypten seit 2018; Arbeitszeugnis liegt vor" data-route="Krankenpflege in einem Krankenhaus in Ägypten, seit 2018 (Arbeitszeugnis liegt vor)" data-lang="B2-Prüfung abgelegt, Ergebnis ausstehend" data-bescheid="Bescheid des Landesamts liegt vor" data-wegtext="Anpassungslehrgang (bevorzugt) oder Kenntnisprüfung, laut Bescheid erforderlich" data-vor="Anpassungslehrgang (bevorzugt) oder Kenntnisprüfung, laut Bescheid erforderlich.">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--male" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="14" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M9 39c.8-7.8 5.1-12 13-12s12.2 4.2 13 12v1H9z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">A. M. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">männlich · Ägypten</p></div></div><div class="cand-code">BG-PFK-007</div><h3>Pflegekraft aus Ägypten · Bescheid des Landesamts liegt vor · B2-Prüfung abgelegt, Ergebnis ausstehend</h3><p class="cand-sub">Krankenpflege-Diplom · Berufserfahrung seit 2018</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-007" aria-pressed="false" hidden>Vormerken</button></div>
         <div class="cand-tags"><span class="cand-tag">Krankenpflege-Diplom</span><span class="cand-tag">Anpassungslehrgang bevorzugt</span><span class="cand-tag">Kenntnisprüfung</span><span class="cand-tag">B2-Prüfung abgelegt · Ergebnis ausstehend</span></div>
@@ -791,7 +844,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-007">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-008" data-weg="lehrgang pruefung" data-exp="Praktika während der Ausbildung (2020 bis 2022); danach Einsätze in der häuslichen Pflege (kein Arbeitszeugnis)" data-route="Innere Medizin, Chirurgie, Pädiatrie, Notaufnahme, OP, Geburtshilfe und Intensivpflege" data-lang="telc Deutsch B1, Ziel B2" data-bescheid="–" data-wegtext="Einstieg mit B1 angestrebt, B2 wird in Deutschland weiter aufgebaut; Anerkennung des Abschlusses steht an" data-vor="Einstieg mit B1 angestrebt, B2 wird in Deutschland weiter aufgebaut; Anerkennung des Abschlusses steht an.">
+      <article class="cand-card" data-code="BG-PFK-008" data-land="" data-weg="lehrgang pruefung" data-exp="Praktika während der Ausbildung (2020 bis 2022); danach Einsätze in der häuslichen Pflege (kein Arbeitszeugnis)" data-route="Innere Medizin, Chirurgie, Pädiatrie, Notaufnahme, OP, Geburtshilfe und Intensivpflege" data-lang="telc Deutsch B1, Ziel B2" data-bescheid="–" data-wegtext="Einstieg mit B1 angestrebt, B2 wird in Deutschland weiter aufgebaut; Anerkennung des Abschlusses steht an" data-vor="Einstieg mit B1 angestrebt, B2 wird in Deutschland weiter aufgebaut; Anerkennung des Abschlusses steht an.">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--female" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="9" r="3.4" fill="#b8902a"/><circle class="cand-avatar__silhouette" cx="22" cy="17" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M10 39c.8-7.4 5.4-11.5 12-11.5s11.2 4.1 12 11.5v1H10z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">F. C. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">weiblich · Marokko</p></div></div><div class="cand-code">BG-PFK-008</div><h3>Pflegekraft aus Marokko · Diplom Krankenpflege (2022) · telc B1 vorhanden</h3><p class="cand-sub">Allgemeine Pflege · 1.800 Praxisstunden in der Ausbildung</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-008" aria-pressed="false" hidden>Vormerken</button></div>
         <div class="cand-tags"><span class="cand-tag">Allgemeine Pflege</span><span class="cand-tag">Innere Medizin</span><span class="cand-tag">Chirurgie</span><span class="cand-tag">Pädiatrie</span><span class="cand-tag">telc B1</span></div>
@@ -818,7 +871,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-008">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-009" data-weg="lehrgang pruefung" data-exp="Klinische Praktika im Studium (2023 bis 2026); keine Berufserfahrung nach dem Abschluss" data-route="Chirurgie, Innere Medizin, Pädiatrie, Notaufnahme, Intensivpflege, OP und Sterilisation, Onkologie, Augen- und HNO-Heilkunde, Primär&shy;versorgung" data-lang="Nachweis in Vorbereitung" data-bescheid="–" data-wegtext="Anerkennung des Abschlusses steht an; Deutschnachweis wird ergänzt." data-vor="Anerkennung des Abschlusses steht an; Deutschnachweis wird ergänzt.">
+      <article class="cand-card" data-code="BG-PFK-009" data-land="" data-weg="lehrgang pruefung" data-exp="Klinische Praktika im Studium (2023 bis 2026); keine Berufserfahrung nach dem Abschluss" data-route="Chirurgie, Innere Medizin, Pädiatrie, Notaufnahme, Intensivpflege, OP und Sterilisation, Onkologie, Augen- und HNO-Heilkunde, Primär&shy;versorgung" data-lang="Nachweis in Vorbereitung" data-bescheid="–" data-wegtext="Anerkennung des Abschlusses steht an; Deutschnachweis wird ergänzt." data-vor="Anerkennung des Abschlusses steht an; Deutschnachweis wird ergänzt.">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--female" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="9" r="3.4" fill="#b8902a"/><circle class="cand-avatar__silhouette" cx="22" cy="17" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M10 39c.8-7.4 5.4-11.5 12-11.5s11.2 4.1 12 11.5v1H10z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">N. B. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">weiblich · Marokko</p></div></div><div class="cand-code">BG-PFK-009</div><h3>Pflegekraft aus Marokko · Bachelor Pflege (2026) · 1.440 Praxisstunden</h3><p class="cand-sub">Allgemeine Pflege · klinische Praktika in Klinik und Primärversorgung</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-009" aria-pressed="false" hidden>Vormerken</button></div>
         <div class="cand-tags"><span class="cand-tag">Allgemeine Pflege</span><span class="cand-tag">Chirurgie</span><span class="cand-tag">Innere Medizin</span><span class="cand-tag">Pädiatrie</span><span class="cand-tag">Notaufnahme</span></div>
@@ -845,7 +898,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-009">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-010" data-weg="lehrgang pruefung" data-exp="Klinische Einsätze in der Ausbildung (2021 bis 2024) und Praktika in Notaufnahme, Altenheim und humanitärer Pflege; keine Berufserfahrung nach dem Abschluss" data-route="Ausbildung mit klinischen Einsätzen (Intensivstation, Chirurgie, Pädiatrie, Notaufnahme, Psychiatrie) → Praktika Notaufnahme, Altenheim, humanitäre Pflege" data-lang="Niveau B2 (Nachweis wird eingereicht)" data-bescheid="Anerkennungs&shy;antrag in Berlin gestellt, Entscheidung steht aus" data-wegtext="Anerkennungs&shy;antrag beim Landesamt in Berlin gestellt, Entscheidung steht aus; die Ausgleichs&shy;maßnahme wird danach festgelegt" data-vor="Anerkennungs&shy;antrag beim Landesamt in Berlin gestellt, Entscheidung steht aus; die Ausgleichs&shy;maßnahme wird danach festgelegt">
+      <article class="cand-card" data-code="BG-PFK-010" data-land="Berlin" data-weg="lehrgang pruefung" data-exp="Klinische Einsätze in der Ausbildung (2021 bis 2024) und Praktika in Notaufnahme, Altenheim und humanitärer Pflege; keine Berufserfahrung nach dem Abschluss" data-route="Ausbildung mit klinischen Einsätzen (Intensivstation, Chirurgie, Pädiatrie, Notaufnahme, Psychiatrie) → Praktika Notaufnahme, Altenheim, humanitäre Pflege" data-lang="Niveau B2 (Nachweis wird eingereicht)" data-bescheid="Anerkennungs&shy;antrag in Berlin gestellt, Entscheidung steht aus" data-wegtext="Anerkennungs&shy;antrag beim Landesamt in Berlin gestellt, Entscheidung steht aus; die Ausgleichs&shy;maßnahme wird danach festgelegt" data-vor="Anerkennungs&shy;antrag beim Landesamt in Berlin gestellt, Entscheidung steht aus; die Ausgleichs&shy;maßnahme wird danach festgelegt">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--male" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="14" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M9 39c.8-7.8 5.1-12 13-12s12.2 4.2 13 12v1H9z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">E. O. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">männlich · Marokko</p></div></div><div class="cand-code">BG-PFK-010</div><h3>Pflegekraft aus Marokko · Diplom Krankenpflege (2024) · Anerkennungsantrag in Berlin gestellt</h3><p class="cand-sub">Allgemeine Pflege · 2.048 Praxisstunden in der Ausbildung</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-010" aria-pressed="false" hidden>Vormerken</button></div>
         <div class="cand-tags"><span class="cand-tag">Allgemeine Pflege</span><span class="cand-tag">Intensivstation</span><span class="cand-tag">Chirurgie</span><span class="cand-tag">Pädiatrie</span><span class="cand-tag">Notaufnahme</span><span class="cand-tag">Psychiatrie</span><span class="cand-tag">Altenheim</span><span class="cand-tag">humanitäre Pflege</span></div>
@@ -872,7 +925,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-010">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-011" data-weg="lehrgang pruefung" data-exp="Hämodialyse-Pflege seit 2021 in einer Dialyseklinik; zuvor Einsatz in der Blutreinigung eines öffentlichen Krankenhauses (2020)" data-route="Staatsdiplom Krankenpflege → Einsatz in der Blutreinigung (öffentliches Krankenhaus) → Hämodialyse-Pflege in einer Dialyseklinik" data-lang="Nachweis in Vorbereitung" data-bescheid="–" data-wegtext="Die Anerkennung des Abschlusses steht noch aus; der Deutschnachweis wird ergänzt." data-vor="Die Anerkennung des Abschlusses steht noch aus; der Deutschnachweis wird ergänzt.">
+      <article class="cand-card" data-code="BG-PFK-011" data-land="" data-weg="lehrgang pruefung" data-exp="Hämodialyse-Pflege seit 2021 in einer Dialyseklinik; zuvor Einsatz in der Blutreinigung eines öffentlichen Krankenhauses (2020)" data-route="Staatsdiplom Krankenpflege → Einsatz in der Blutreinigung (öffentliches Krankenhaus) → Hämodialyse-Pflege in einer Dialyseklinik" data-lang="Nachweis in Vorbereitung" data-bescheid="–" data-wegtext="Die Anerkennung des Abschlusses steht noch aus; der Deutschnachweis wird ergänzt." data-vor="Die Anerkennung des Abschlusses steht noch aus; der Deutschnachweis wird ergänzt.">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--male" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="14" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M9 39c.8-7.8 5.1-12 13-12s12.2 4.2 13 12v1H9z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">M. B. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">männlich · Algerien</p></div></div><div class="cand-code">BG-PFK-011</div><h3>Pflegekraft aus Algerien · Staatsdiplom Krankenpflege · Dialysepflege seit 2021</h3><p class="cand-sub">Allgemeine Pflege und Hämodialyse</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-011" aria-pressed="false" hidden>Vormerken</button></div>
         <div class="cand-tags"><span class="cand-tag">Allgemeine Pflege</span><span class="cand-tag">Hämodialyse</span><span class="cand-tag">Dialyse</span><span class="cand-tag">Blutreinigung</span></div>
@@ -897,7 +950,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-011">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-012" data-weg="lehrgang pruefung" data-exp="Krankenpflege in einem Universitätskrankenhaus in Ägypten seit 2011: Intensivstation, Allgemeinchirurgie, Innere Medizin, Notaufnahme und Operationsabteilung; Arbeitszeugnis liegt vor" data-route="Pflegeschule und Diplom der Technisch-Medizinischen Institute → Krankenpflege in einem Universitätskrankenhaus: Intensivstation, Chirurgie, Innere Medizin, Notaufnahme, Operationsabteilung" data-lang="B2-Zertifikat (telc) vorhanden" data-bescheid="Bescheid des Landesamts liegt vor" data-wegtext="Der Bescheid des Landesamts liegt vor. Der gleichwertige Kenntnisstand ist noch nachzuweisen, durch Kenntnisprüfung oder Anpassungslehrgang." data-vor="Der Bescheid des Landesamts liegt vor. Der gleichwertige Kenntnisstand ist noch nachzuweisen, durch Kenntnisprüfung oder Anpassungslehrgang.">
+      <article class="cand-card" data-code="BG-PFK-012" data-land="" data-weg="lehrgang pruefung" data-exp="Krankenpflege in einem Universitätskrankenhaus in Ägypten seit 2011: Intensivstation, Allgemeinchirurgie, Innere Medizin, Notaufnahme und Operationsabteilung; Arbeitszeugnis liegt vor" data-route="Pflegeschule und Diplom der Technisch-Medizinischen Institute → Krankenpflege in einem Universitätskrankenhaus: Intensivstation, Chirurgie, Innere Medizin, Notaufnahme, Operationsabteilung" data-lang="B2-Zertifikat (telc) vorhanden" data-bescheid="Bescheid des Landesamts liegt vor" data-wegtext="Der Bescheid des Landesamts liegt vor. Der gleichwertige Kenntnisstand ist noch nachzuweisen, durch Kenntnisprüfung oder Anpassungslehrgang." data-vor="Der Bescheid des Landesamts liegt vor. Der gleichwertige Kenntnisstand ist noch nachzuweisen, durch Kenntnisprüfung oder Anpassungslehrgang.">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--male" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="14" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M9 39c.8-7.8 5.1-12 13-12s12.2 4.2 13 12v1H9z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">A. O. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">männlich · Ägypten</p></div></div><div class="cand-code">BG-PFK-012</div><h3>Pflegekraft aus Ägypten · Bescheid des Landesamts liegt vor · B2-Zertifikat vorhanden</h3><p class="cand-sub">Krankenpflege-Diplom · Berufserfahrung seit 2011</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-012" aria-pressed="false" hidden>Vormerken</button></div>
         <div class="cand-tags"><span class="cand-tag">Krankenpflege-Diplom</span><span class="cand-tag">Intensivstation</span><span class="cand-tag">Chirurgie</span><span class="cand-tag">Innere Medizin</span><span class="cand-tag">Notaufnahme</span><span class="cand-tag">Operationsabteilung</span><span class="cand-tag">Anpassungslehrgang oder Kenntnisprüfung</span></div>
@@ -923,7 +976,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-012">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-013" data-weg="lehrgang pruefung" data-exp="Dialysepflege (Hämodialyse) seit 2014 in den Philippinen und den Vereinigten Arabischen Emiraten, zuletzt in einem Krankenhaus; Leitungsaufgaben in der Dialysepflege; Arbeitszeugnisse liegen vor" data-route="Bachelor Krankenpflege → Dialysepflege in den Philippinen und den Vereinigten Arabischen Emiraten, zuletzt mit Leitungsaufgaben" data-lang="Deutschkurs geplant, Ziel B2" data-bescheid="–" data-wegtext="Die Anerkennung des Abschlusses steht noch aus; der Deutschnachweis wird ergänzt." data-vor="Die Anerkennung des Abschlusses steht noch aus; der Deutschnachweis wird ergänzt.">
+      <article class="cand-card" data-code="BG-PFK-013" data-land="" data-weg="lehrgang pruefung" data-exp="Dialysepflege (Hämodialyse) seit 2014 in den Philippinen und den Vereinigten Arabischen Emiraten, zuletzt in einem Krankenhaus; Leitungsaufgaben in der Dialysepflege; Arbeitszeugnisse liegen vor" data-route="Bachelor Krankenpflege → Dialysepflege in den Philippinen und den Vereinigten Arabischen Emiraten, zuletzt mit Leitungsaufgaben" data-lang="Deutschkurs geplant, Ziel B2" data-bescheid="–" data-wegtext="Die Anerkennung des Abschlusses steht noch aus; der Deutschnachweis wird ergänzt." data-vor="Die Anerkennung des Abschlusses steht noch aus; der Deutschnachweis wird ergänzt.">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--female" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="9" r="3.4" fill="#b8902a"/><circle class="cand-avatar__silhouette" cx="22" cy="17" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M10 39c.8-7.4 5.4-11.5 12-11.5s11.2 4.1 12 11.5v1H10z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">A. D. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">weiblich · Philippinen</p></div></div><div class="cand-code">BG-PFK-013</div><h3>Pflegekraft aus den Philippinen · Schwerpunkt Dialyse · Anerkennung noch nicht begonnen</h3><p class="cand-sub">Bachelor Krankenpflege · Dialysepflege seit 2014</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-013" aria-pressed="false" hidden>Vormerken</button></div>
         <div class="cand-tags"><span class="cand-tag">Bachelor Krankenpflege</span><span class="cand-tag">Dialyse</span><span class="cand-tag">Hämodialyse</span><span class="cand-tag">Heimdialyse</span><span class="cand-tag">Leitungserfahrung</span></div>
@@ -949,7 +1002,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-013">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-014" data-weg="lehrgang pruefung" data-exp="Krankenpflege in einem Universitätsklinikum in Ägypten: 2022-2023 Transplantationsstation, seit 2024 chirurgische Intermediate Care und Innere Medizin" data-route="Diplom der Krankenpflege → Transplantationsstation, chirurgische Intermediate Care, Innere Medizin" data-lang="B2-Zertifikat (Goethe) vorhanden" data-bescheid="Bayern" data-wegtext="Der Bescheid aus Bayern liegt vor. Der gleichwertige Kenntnisstand ist noch nachzuweisen, durch Kenntnisprüfung oder Anpassungslehrgang." data-vor="Der Bescheid aus Bayern liegt vor. Der gleichwertige Kenntnisstand ist noch nachzuweisen, durch Kenntnisprüfung oder Anpassungslehrgang.">
+      <article class="cand-card" data-code="BG-PFK-014" data-land="Bayern" data-weg="lehrgang pruefung" data-exp="Krankenpflege in einem Universitätsklinikum in Ägypten: 2022-2023 Transplantationsstation, seit 2024 chirurgische Intermediate Care und Innere Medizin" data-route="Diplom der Krankenpflege → Transplantationsstation, chirurgische Intermediate Care, Innere Medizin" data-lang="B2-Zertifikat (Goethe) vorhanden" data-bescheid="Bayern" data-wegtext="Der Bescheid aus Bayern liegt vor. Der gleichwertige Kenntnisstand ist noch nachzuweisen, durch Kenntnisprüfung oder Anpassungslehrgang." data-vor="Der Bescheid aus Bayern liegt vor. Der gleichwertige Kenntnisstand ist noch nachzuweisen, durch Kenntnisprüfung oder Anpassungslehrgang.">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--male" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="14" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M9 39c.8-7.8 5.1-12 13-12s12.2 4.2 13 12v1H9z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">F. Q. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">männlich · Ägypten</p></div></div><div class="cand-code">BG-PFK-014</div><h3>Pflegekraft aus Ägypten · Bescheid aus Bayern liegt vor · B2-Zertifikat vorhanden</h3><p class="cand-sub">Krankenpflege-Diplom · Berufserfahrung 2022-2023 und seit 2024</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-014" aria-pressed="false" hidden>Vormerken</button></div>
         <div class="cand-tags"><span class="cand-tag">Krankenpflege-Diplom</span><span class="cand-tag">Transplantationspflege</span><span class="cand-tag">Chirurgische Intermediate Care</span><span class="cand-tag">Innere Medizin</span><span class="cand-tag">Anpassungslehrgang oder Kenntnisprüfung</span></div>
@@ -973,7 +1026,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-014">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-015" data-weg="pruefung" data-exp="Klinische Praktika im Studium (Notaufnahme, Intensivstation, Innere Medizin, Chirurgie, Psychiatrie)" data-route="Klinische Praktika im Studium (Notaufnahme, Intensivstation, Innere Medizin, Chirurgie, Psychiatrie)" data-lang="ÖSD B1 (2026)" data-bescheid="Defizitbescheid für Hessen; Kenntnisprüfung gewählt" data-wegtext="Stelle in Hessen mit Kenntnisprüfung" data-vor="Defizitbescheid für Hessen; Kenntnisprüfung gewählt">
+      <article class="cand-card" data-code="BG-PFK-015" data-land="Hessen" data-weg="pruefung" data-exp="Klinische Praktika im Studium (Notaufnahme, Intensivstation, Innere Medizin, Chirurgie, Psychiatrie)" data-route="Klinische Praktika im Studium (Notaufnahme, Intensivstation, Innere Medizin, Chirurgie, Psychiatrie)" data-lang="ÖSD B1 (2026)" data-bescheid="Defizitbescheid für Hessen; Kenntnisprüfung gewählt" data-wegtext="Stelle in Hessen mit Kenntnisprüfung" data-vor="Defizitbescheid für Hessen; Kenntnisprüfung gewählt">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--male" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="14" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M9 39c.8-7.8 5.1-12 13-12s12.2 4.2 13 12v1H9z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">M. Z. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">männlich · Jordanien</p></div></div><div class="cand-code">BG-PFK-015</div><h3>Pflegekraft aus Jordanien · ÖSD B1 (2026) · Kenntnisprüfung gewählt</h3><p class="cand-sub">Bachelor Gesundheits- und Krankenpflege (Jordanien, 2025)</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-015" aria-pressed="false" hidden>Vormerken</button></div>
         <div class="cand-tags"><span class="cand-tag">Gesundheits- und Krankenpflege</span><span class="cand-tag">Klinische Praktika</span><span class="cand-tag">ÖSD B1</span><span class="cand-tag">Hessen</span><span class="cand-tag">Kenntnisprüfung</span></div>
@@ -1000,7 +1053,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-015">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-016" data-weg="lehrgang pruefung" data-exp="7 Jahre in der Neurochirurgie (Arbeitsbescheinigung liegt vor, Stand 04/2024)" data-route="Stelle im Krankenhaus oder in der stationären Pflege in Bayern" data-lang="telc B2" data-bescheid="Feststellungsbescheid für Bayern liegt vor" data-wegtext="Kenntnisprüfung bevorzugt; Anpassungslehrgang möglich" data-vor="Einreise nach Anerkennung und Arbeitsvertrag, abhängig vom Visumverfahren">
+      <article class="cand-card" data-code="BG-PFK-016" data-land="Bayern" data-weg="lehrgang pruefung" data-exp="7 Jahre in der Neurochirurgie (Arbeitsbescheinigung liegt vor, Stand 04/2024)" data-route="Stelle im Krankenhaus oder in der stationären Pflege in Bayern" data-lang="telc B2" data-bescheid="Feststellungsbescheid für Bayern liegt vor" data-wegtext="Kenntnisprüfung bevorzugt; Anpassungslehrgang möglich" data-vor="Einreise nach Anerkennung und Arbeitsvertrag, abhängig vom Visumverfahren">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--male" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="14" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M9 39c.8-7.8 5.1-12 13-12s12.2 4.2 13 12v1H9z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">A. H. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">männlich · Ägypten</p></div></div><div class="cand-code">BG-PFK-016</div><h3>Feststellungsbescheid für Bayern liegt vor</h3><p class="cand-sub">Kenntnisprüfung bevorzugt; Anpassungslehrgang möglich</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-016" aria-pressed="false" hidden>Vormerken</button></div>
         <div class="cand-tags"><span class="cand-tag">Bayern</span><span class="cand-tag">Kenntnisprüfung bevorzugt</span><span class="cand-tag">Anpassungslehrgang möglich</span><span class="cand-tag">Ägypten</span><span class="cand-tag">B2 (telc, 2026)</span><span class="cand-tag">7 Jahre in der Neurochirurgie</span></div>
@@ -1026,7 +1079,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-016">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-017" data-weg="lehrgang pruefung" data-exp="" data-route="Stelle in ganz Deutschland" data-lang="telc B2" data-bescheid="Defizitbescheid für Niedersachsen liegt vor" data-wegtext="Kenntnisprüfung oder Anpassungslehrgang wählbar" data-vor="Verfügbar ab 04.02.2027, vorbehaltlich Visumverfahren.">
+      <article class="cand-card" data-code="BG-PFK-017" data-land="Niedersachsen" data-weg="lehrgang pruefung" data-exp="" data-route="Stelle in ganz Deutschland" data-lang="telc B2" data-bescheid="Defizitbescheid für Niedersachsen liegt vor" data-wegtext="Kenntnisprüfung oder Anpassungslehrgang wählbar" data-vor="Verfügbar ab 04.02.2027, vorbehaltlich Visumverfahren.">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--male" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="14" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M9 39c.8-7.8 5.1-12 13-12s12.2 4.2 13 12v1H9z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">A. S. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">männlich · Ägypten</p></div></div><div class="cand-code">BG-PFK-017</div><h3>Defizitbescheid für Niedersachsen liegt vor</h3><p class="cand-sub">Kenntnisprüfung oder Anpassungslehrgang wählbar</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-017" aria-pressed="false" hidden>Vormerken</button></div>
         <div class="cand-tags"><span class="cand-tag">Niedersachsen</span><span class="cand-tag">Kenntnisprüfung oder Anpassungslehrgang</span><span class="cand-tag">Ägypten</span><span class="cand-tag">B2 (telc, 2026)</span><span class="cand-tag">Bachelor Krankenpflege</span></div>
@@ -1050,7 +1103,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-017">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-018" data-weg="lehrgang pruefung" data-exp="Pädiatrie seit Oktober 2023; Pflichtpraktikum 2022/2023 (6 Monate, 864 Stunden)" data-route="Pflegehilfe oder Pflegeassistenz während der Anerkennung, danach Pflegefachkraft; bundesweit" data-lang="telc Deutsch B2 (2026)" data-bescheid="Defizitbescheid Nordrhein-Westfalen" data-wegtext="Anpassungslehrgang oder Kenntnisprüfung" data-vor="Arbeitgebersuche für die Anerkennungsphase; weitere Nachweise in Vorbereitung">
+      <article class="cand-card" data-code="BG-PFK-018" data-land="Nordrhein-Westfalen" data-weg="lehrgang pruefung" data-exp="Pädiatrie seit Oktober 2023; Pflichtpraktikum 2022/2023 (6 Monate, 864 Stunden)" data-route="Pflegehilfe oder Pflegeassistenz während der Anerkennung, danach Pflegefachkraft; bundesweit" data-lang="telc Deutsch B2 (2026)" data-bescheid="Defizitbescheid Nordrhein-Westfalen" data-wegtext="Anpassungslehrgang oder Kenntnisprüfung" data-vor="Arbeitgebersuche für die Anerkennungsphase; weitere Nachweise in Vorbereitung">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--male" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="14" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M9 39c.8-7.8 5.1-12 13-12s12.2 4.2 13 12v1H9z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">A. H. · Krankenpfleger</p><p class="cand-person__line cand-person__line--meta">männlich · Ägypten</p></div></div><div class="cand-code">BG-PFK-018</div><h3>Krankenpfleger aus Ägypten</h3><p class="cand-sub">Pädiatrie · telc B2 · Defizitbescheid Nordrhein-Westfalen</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-018" aria-pressed="false" hidden>Vormerken</button></div>
         <div class="cand-tags"><span class="cand-tag">Pädiatrie</span><span class="cand-tag">telc B2</span><span class="cand-tag">Defizitbescheid NRW</span><span class="cand-tag">Anerkennungsverfahren</span></div>
@@ -1079,7 +1132,7 @@
         </details>
         <div class="cand-actions"><a class="btn btn--primary" href="#kontakt" data-ask="BG-PFK-018">Kennenlerngespräch anfragen</a></div>
       </article>
-      <article class="cand-card" data-code="BG-PFK-019" data-weg="lehrgang pruefung" data-exp="" data-route="Stelle in Nordrhein-Westfalen" data-lang="B2 (telc, 2026)" data-bescheid="Defizitbescheid für Nordrhein-Westfalen liegt vor" data-wegtext="Kenntnisprüfung oder Anpassungslehrgang wählbar" data-vor="Einreise nach Arbeitsvertrag und Visum; Termin noch offen.">
+      <article class="cand-card" data-code="BG-PFK-019" data-land="Nordrhein-Westfalen" data-weg="lehrgang pruefung" data-exp="" data-route="Stelle in Nordrhein-Westfalen" data-lang="B2 (telc, 2026)" data-bescheid="Defizitbescheid für Nordrhein-Westfalen liegt vor" data-wegtext="Kenntnisprüfung oder Anpassungslehrgang wählbar" data-vor="Einreise nach Arbeitsvertrag und Visum; Termin noch offen.">
         <div class="cand-top"><div><div class="cand-person"><svg class="cand-avatar cand-avatar--male" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#0b1f3a"/><circle class="cand-avatar__silhouette" cx="22" cy="14" r="6" fill="#b8902a"/><path class="cand-avatar__silhouette" d="M9 39c.8-7.8 5.1-12 13-12s12.2 4.2 13 12v1H9z" fill="#b8902a"/></svg><div class="cand-person__text"><p class="cand-person__line">E. M. · Pflegekraft</p><p class="cand-person__line cand-person__line--meta">männlich · Ägypten</p></div></div><div class="cand-code">BG-PFK-019</div><h3>Defizitbescheid für Nordrhein-Westfalen liegt vor</h3><p class="cand-sub">Kenntnisprüfung oder Anpassungslehrgang wählbar</p></div>
         <button type="button" class="cand-save" data-save="BG-PFK-019" aria-pressed="false" hidden>Vormerken</button></div>
         <div class="cand-tags"><span class="cand-tag">Defizitbescheid für Nordrhein-Westfalen liegt vor</span><span class="cand-tag">Kenntnisprüfung oder Anpassungslehrgang wählbar</span></div>
@@ -1137,6 +1190,14 @@
     <div id="candDlgBody"></div>
   </div></dialog>
 </section>
+
+    <section class="section employer-questions" aria-label="Zusammenarbeit mit Ihrer Einrichtung">
+      <div class="container grid grid--3">
+        <article class="card"><h3>Was Ihre Einrichtung übernimmt</h3><p>Sie entscheiden über die Auswahl.</p><p>Der Arbeitgeber bereitet Arbeitsplatz, betriebliche Einarbeitung, Ansprechpartner und relevante Teamstrukturen vor.</p></article>
+        <article class="card"><h3>Was Berlin Gateway koordiniert</h3><p>Berlin Gateway kann vereinbarte Kontaktpunkte koordinieren.</p><p>Danach stimmen wir die weiteren administrativen Schritte ab, etwa zu Anerkennung und Einreise.</p></article>
+        <article class="card"><h3>Kennenlernen vor der Entscheidung</h3><p>Vor einem Arbeitgebergespräch führen wir ein eigenes Vorgespräch mit dem Kandidaten.</p><p>Sie lernen den Kandidaten direkt kennen. Format, Dauer und Teilnehmende stimmen wir mit Ihnen für den jeweiligen Fall ab.</p></article>
+      </div>
+    </section>
 
     <section class="section" id="bedarfsklaerung">
       <div class="container">
@@ -1293,11 +1354,20 @@
         <span class="eyebrow">Kontakt für Arbeitgeber</span>
         <h2>Pflegeprofile anfragen und Personalbedarf besprechen</h2>
         <p class="section-intro">Beschreiben Sie uns kurz Ihren Einrichtungstyp, den Einsatzbereich, die Anzahl, den Standort, den gewünschten Start und die wichtigsten Anforderungen. Wir vereinbaren ein erstes Arbeitgebergespräch, um mögliche nächste Schritte einzuordnen.</p>
-        <div class="contact-actions">
-          <a class="btn btn--primary" href="mailto:recruitment@berlingateway.de?subject=Pflegeprofile%20anfragen">Pflegeprofile per E-Mail anfragen</a>
-          <a class="btn btn--outline" href="mailto:recruitment@berlingateway.de?subject=Personalbedarf%20besprechen">Personalbedarf per E-Mail besprechen</a>
+        <div class="contact-details">
+          <p><strong>Ansprechpartner:</strong> Gulamalla Elayis</p>
+          <p><strong>Telefon:</strong> <a class="contact-details__link" href="tel:+4917684158311">0176 84158311</a></p>
+          <div class="contact-details__email"><strong>E-Mail:</strong> <a class="contact-details__link" href="mailto:recruitment@berlingateway.de">E-Mail schreiben</a>
+            <button type="button" class="contact-copy-btn" id="copyContactEmail">E-Mail-Adresse kopieren</button>
+            <span id="contactCopyStatus" role="status" aria-live="polite"></span>
+          </div>
+          <p><a class="contact-details__link contact-details__whatsapp" href="https://wa.me/4917684158311" target="_blank" rel="noopener">WhatsApp</a></p>
         </div>
-        <p class="contact-note">Primärer Arbeitgeberkontakt: <a href="mailto:recruitment@berlingateway.de" style="color:#fff">recruitment@berlingateway.de</a></p>
+        <div class="contact-actions">
+          <a class="btn btn--primary" href="mailto:recruitment@berlingateway.de?subject=Anfrage%20Pflegefachkr%C3%A4fte%20aus%20dem%20Ausland&amp;body=Guten%20Tag%2C%0D%0A%0D%0Awir%20interessieren%20uns%20f%C3%BCr%20Ihre%20internationalen%20Pflegeprofile.%0D%0A%0D%0AEinrichtung%3A%0D%0AStandort%3A%0D%0APersonalbedarf%3A%0D%0AGew%C3%BCnschter%20Start%3A%0D%0AInteressante%20Profilnummern%20%28falls%20vorhanden%29%3A%0D%0APassende%20Profile%20f%C3%BCr%20uns%3A%20Anerkennung%20vorhanden%20%2F%20Anpassungslehrgang%20%2F%20Kenntnispr%C3%BCfung%20%2F%20noch%20offen%0D%0A%0D%0AWir%20freuen%20uns%20auf%20ein%20pers%C3%B6nliches%20Gespr%C3%A4ch.%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen">Pflegeprofile per E-Mail anfragen</a>
+          <a class="btn btn--outline" href="mailto:recruitment@berlingateway.de?subject=Anfrage%20Pflegefachkr%C3%A4fte%20aus%20dem%20Ausland&amp;body=Guten%20Tag%2C%0D%0A%0D%0Awir%20interessieren%20uns%20f%C3%BCr%20Ihre%20internationalen%20Pflegeprofile.%0D%0A%0D%0AEinrichtung%3A%0D%0AStandort%3A%0D%0APersonalbedarf%3A%0D%0AGew%C3%BCnschter%20Start%3A%0D%0AInteressante%20Profilnummern%20%28falls%20vorhanden%29%3A%0D%0APassende%20Profile%20f%C3%BCr%20uns%3A%20Anerkennung%20vorhanden%20%2F%20Anpassungslehrgang%20%2F%20Kenntnispr%C3%BCfung%20%2F%20noch%20offen%0D%0A%0D%0AWir%20freuen%20uns%20auf%20ein%20pers%C3%B6nliches%20Gespr%C3%A4ch.%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen">Personalbedarf per E-Mail besprechen</a>
+        </div>
+        <p class="contact-note">Primärer Arbeitgeberkontakt: <a id="contactEmail" href="mailto:recruitment@berlingateway.de" style="color:#fff">recruitment@berlingateway.de</a></p>
       </div>
     </section>
   </main>
@@ -1353,13 +1423,17 @@
     </div>
   </div>
 </footer>
+<nav class="mobile-contact-bar" aria-label="Schnellkontakt">
+  <a class="btn btn--primary" href="tel:+4917684158311">Anrufen</a>
+  <a class="btn btn--outline" href="mailto:recruitment@berlingateway.de?subject=Anfrage%20Pflegefachkr%C3%A4fte%20aus%20dem%20Ausland&amp;body=Guten%20Tag%2C%0D%0A%0D%0Awir%20interessieren%20uns%20f%C3%BCr%20Ihre%20internationalen%20Pflegeprofile.%0D%0A%0D%0AEinrichtung%3A%0D%0AStandort%3A%0D%0APersonalbedarf%3A%0D%0AGew%C3%BCnschter%20Start%3A%0D%0AInteressante%20Profilnummern%20%28falls%20vorhanden%29%3A%0D%0APassende%20Profile%20f%C3%BCr%20uns%3A%20Anerkennung%20vorhanden%20%2F%20Anpassungslehrgang%20%2F%20Kenntnispr%C3%BCfung%20%2F%20noch%20offen%0D%0A%0D%0AWir%20freuen%20uns%20auf%20ein%20pers%C3%B6nliches%20Gespr%C3%A4ch.%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen">E-Mail</a>
+</nav>
 <script>
 (function () {
   var sec = document.getElementById('pipeline');
   var grid = document.getElementById('candGrid');
   if (!sec || !grid || !grid.querySelector) return;
   var cards = [].slice.call(grid.querySelectorAll('.cand-card'));
-  var sel = 'alle', saved = [];
+  var sel = 'alle', landSel = 'alle', saved = [];
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function mailAddr() {
@@ -1371,7 +1445,7 @@
   function refresh() {
     var n = 0;
     cards.forEach(function (el) {
-      var show = sel === 'alle' || el.dataset.weg.split(' ').indexOf(sel) > -1;
+      var show = (sel === 'alle' || el.dataset.weg.split(' ').indexOf(sel) > -1) && (landSel === 'alle' || (el.dataset.land || '') === landSel);
       el.hidden = !show; if (show) n++;
       el.querySelector('[data-fit]').hidden = sel === 'alle' || !show;
       var code = el.dataset.code, on = saved.indexOf(code) > -1, b = el.querySelector('[data-save]');
@@ -1408,7 +1482,13 @@
     if (a) { e.preventDefault(); ask([a.dataset.ask]); }
   });
   [].forEach.call(document.querySelectorAll('.cand-chip'), function (b) {
-    b.onclick = function () { sel = b.dataset.w; [].forEach.call(document.querySelectorAll('.cand-chip'), function (x) { x.setAttribute('aria-pressed', x === b); }); refresh(); };
+    b.onclick = function () {
+      var group = b.closest('.cand-filter');
+      if (b.hasAttribute('data-w')) sel = b.dataset.w;
+      else if (b.hasAttribute('data-land-filter')) landSel = b.dataset.landFilter;
+      [].forEach.call(group.querySelectorAll('.cand-chip'), function (x) { x.setAttribute('aria-pressed', x === b); });
+      refresh();
+    };
   });
   $('candSend').onclick = function () { ask(saved.slice()); };
   $('candCompare').onclick = function () {
@@ -1420,6 +1500,18 @@
   $('candNeed').onsubmit = function (e) {
     e.preventDefault();
     compose('Suchauftrag Pflege – ' + $('needLoc').value, 'Guten Tag Berlin Gateway,\n\nwir suchen Pflegepersonal:\nEinsatzbereich: ' + $('needArea').value + '\nStandort: ' + $('needLoc').value + '\nAnzahl: ' + $('needNum').value + '\n\nEinrichtung:\nAnsprechpartner/in:\nTelefon:\nGewünschter Start:\nUnterstützbarer Anerkennungsweg:\n\nMit freundlichen Grüßen');
+  };
+  var copyEmail = $('copyContactEmail');
+  if (copyEmail) copyEmail.onclick = function () {
+    var address = $('contactEmail'), status = $('contactCopyStatus'), value = address ? (address.textContent || '').trim() : '';
+    if (!value) { status.textContent = 'Adresse nicht verfügbar'; return; }
+    var fallback = function () {
+      var range = document.createRange(), selection = window.getSelection();
+      range.selectNodeContents(address); selection.removeAllRanges(); selection.addRange(range);
+      status.textContent = 'Adresse markiert – bitte kopieren';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(function () { status.textContent = 'Kopiert'; }, fallback);
+    else fallback();
   };
   $('candX').onclick = function () { $('candDlg').close(); };
   $('candDlg').addEventListener('click', function (e) { if (e.target === $('candDlg')) $('candDlg').close(); });

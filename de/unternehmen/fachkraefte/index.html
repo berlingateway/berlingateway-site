@@ -524,12 +524,39 @@
     .footer__copyright{margin:24px 0 0;color:rgba(255,255,255,0.62)}
     @media(max-width:768px){.footer__grid{grid-template-columns:1fr;gap:22px}.footer__group a{width:100%}}
 .footer .footer__inner{max-width:900px;margin:0 auto}
+    .topbar__contacts { display:flex; align-items:center; flex-wrap:wrap; gap:0 14px; }
+    .topbar__contacts a { display:inline-flex; align-items:center; min-height:44px; }
+    .hero-contact-person { margin:16px 0 2px; color:#dce8f1; font-weight:700; }
+    .hero-email-link { display:inline-flex; align-items:center; min-height:44px; color:#fff; text-decoration:underline; }
+    .contact-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 22px; margin:22px 0; }
+    .contact-details p, .contact-details__email { margin:0; color:#dce6ef; }
+    .contact-details a { color:#fff; }
+    .contact-details__link { display:inline-flex; align-items:center; min-height:44px; overflow-wrap:anywhere; }
+    .contact-details__email { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
+    .contact-details__whatsapp { font-size:.88rem; }
+    .contact-copy-btn { min-height:44px; padding:8px 12px; color:var(--navy); background:var(--white); border:1px solid #bfcbd8; border-radius:6px; font:inherit; font-weight:700; cursor:pointer; }
+    #contactCopyStatus { min-height:24px; color:#fff; font-size:.88rem; }
+    .mobile-contact-bar { display:none; }
+    @media (max-width: 800px) {
+      .topbar__contacts { justify-content:center; width:100%; gap:0 12px; font-size:.76rem; }
+      .contact-details { grid-template-columns:1fr; gap:8px; }
+    }
+    @media (max-width: 768px) {
+      body { padding-bottom:calc(69px + env(safe-area-inset-bottom)); }
+      .mobile-contact-bar { position:fixed; right:0; bottom:0; left:0; z-index:20; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:var(--white); border-top:1px solid var(--line); box-shadow:0 -6px 24px rgba(11,31,58,.14); }
+      .mobile-contact-bar .btn { min-height:48px; width:100%; padding:8px 10px; }
+      .mobile-contact-bar .btn--outline { color:var(--navy); border:2px solid var(--navy); }
+      #candBar { bottom:calc(69px + env(safe-area-inset-bottom)); }
+    }
 </style>
 </head>
 <body>
   <div class="topbar">
     <div class="container topbar__inner">
-      <a href="mailto:recruitment@berlingateway.de">✉ recruitment@berlingateway.de</a>
+      <div class="topbar__contacts">
+        <a href="mailto:recruitment@berlingateway.de">✉ recruitment@berlingateway.de</a>
+        <a href="tel:+4917684158311">Tel. 0176 84158311</a>
+      </div>
       <span>Berlin Gateway · Arbeitgeberportal</span>
     </div>
   </div>
@@ -550,8 +577,11 @@
           <h1>Internationale Fachkräfte und Auszubildende</h1>
           <p class="lead">Hier zeigen wir anonyme Kurzprofile von Kandidatinnen und Kandidaten, deren Unterlagen wir geprüft haben und die einer Vorstellung bei Arbeitgebern zugestimmt haben. Die Profile enthalten keine Namen, Fotos oder Kontaktdaten. Interessierte Arbeitgeber melden sich bei uns, und wir stellen den Kontakt erst nach der gesonderten Zustimmung der Kandidatin oder des Kandidaten her.</p>
           <div class="hero__ctas">
-            <a class="btn btn--primary" href="#kontakt">Anfrage stellen</a>
+            <a class="btn btn--primary" href="#pipeline">Profile ansehen</a>
+            <a class="btn btn--outline" href="tel:+4917684158311">Jetzt anrufen: 0176 84158311</a>
           </div>
+          <p class="hero-contact-person">Ansprechpartner: Gulamalla Elayis · Berlin Gateway</p>
+          <a class="hero-email-link" href="mailto:recruitment@berlingateway.de?subject=Anfrage%20Fachkr%C3%A4fte%20und%20Ausbildung%20aus%20dem%20Ausland&amp;body=Guten%20Tag%2C%0D%0A%0D%0Awir%20interessieren%20uns%20f%C3%BCr%20Ihre%20internationalen%20Kurzprofile.%0D%0A%0D%0AEinrichtung%20%2F%20Betrieb%3A%0D%0AStandort%3A%0D%0AGesuchter%20Beruf%20%2F%20Berufsbereich%3A%0D%0AFachkraft%20oder%20Ausbildung%3A%0D%0AGew%C3%BCnschter%20Start%3A%0D%0AInteressante%20Profilnummern%20%28falls%20vorhanden%29%3A%0D%0A%0D%0AWir%20freuen%20uns%20auf%20ein%20pers%C3%B6nliches%20Gespr%C3%A4ch.%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen">E-Mail schreiben</a>
         </div>
         <aside class="hero-panel">
           <strong>Fachkräfte und Ausbildung</strong>
@@ -574,7 +604,7 @@
           <button type="button" class="cand-chip" data-branche="ata" aria-pressed="false">Anästhesie und Funktionsdienst</button>
           <button type="button" class="cand-chip" data-branche="technik" aria-pressed="false">Technik und Industrie</button>
           <button type="button" class="cand-chip" data-branche="fahrzeug" aria-pressed="false">Fahrzeugtechnik</button>
-          <span class="cand-count" id="candCount" aria-live="polite">2 von 2 Profilen</span>
+          <span class="cand-count" id="candCount" aria-live="polite">6 von 6 Profilen</span>
         </div>
         <div class="cand-filter" data-filter-group="art" role="group" hidden aria-label="Art des Profils">
           <strong class="cand-filter__label">Art</strong>
@@ -753,8 +783,17 @@
         <span class="eyebrow">Kontakt für Arbeitgeber</span>
         <h2>Kennenlerngespräch anfragen</h2>
         <p class="section-intro">Interessierte Arbeitgeber melden sich bei Berlin Gateway. Den Kontakt zu einer Kandidatin oder einem Kandidaten stellen wir erst nach der gesonderten Zustimmung her.</p>
-        <div class="contact-actions"><a class="btn btn--primary" href="mailto:recruitment@berlingateway.de?subject=Arbeitgeberanfrage%20%E2%80%93%20Fachkr%C3%A4fte%20und%20Ausbildung">Personalbedarf besprechen</a></div>
-        <p class="contact-note">Berlin Gateway · <a href="mailto:recruitment@berlingateway.de" style="color:#fff">recruitment@berlingateway.de</a></p>
+        <div class="contact-details">
+          <p><strong>Ansprechpartner:</strong> Gulamalla Elayis</p>
+          <p><strong>Telefon:</strong> <a class="contact-details__link" href="tel:+4917684158311">0176 84158311</a></p>
+          <div class="contact-details__email"><strong>E-Mail:</strong> <a class="contact-details__link" href="mailto:recruitment@berlingateway.de?subject=Anfrage%20Fachkr%C3%A4fte%20und%20Ausbildung%20aus%20dem%20Ausland&amp;body=Guten%20Tag%2C%0D%0A%0D%0Awir%20interessieren%20uns%20f%C3%BCr%20Ihre%20internationalen%20Kurzprofile.%0D%0A%0D%0AEinrichtung%20%2F%20Betrieb%3A%0D%0AStandort%3A%0D%0AGesuchter%20Beruf%20%2F%20Berufsbereich%3A%0D%0AFachkraft%20oder%20Ausbildung%3A%0D%0AGew%C3%BCnschter%20Start%3A%0D%0AInteressante%20Profilnummern%20%28falls%20vorhanden%29%3A%0D%0A%0D%0AWir%20freuen%20uns%20auf%20ein%20pers%C3%B6nliches%20Gespr%C3%A4ch.%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen">E-Mail schreiben</a>
+            <button type="button" class="contact-copy-btn" id="copyContactEmail">E-Mail-Adresse kopieren</button>
+            <span id="contactCopyStatus" role="status" aria-live="polite"></span>
+          </div>
+          <p><a class="contact-details__link contact-details__whatsapp" href="https://wa.me/4917684158311" target="_blank" rel="noopener">WhatsApp</a></p>
+        </div>
+        <div class="contact-actions"><a class="btn btn--primary" href="mailto:recruitment@berlingateway.de?subject=Anfrage%20Fachkr%C3%A4fte%20und%20Ausbildung%20aus%20dem%20Ausland&amp;body=Guten%20Tag%2C%0D%0A%0D%0Awir%20interessieren%20uns%20f%C3%BCr%20Ihre%20internationalen%20Kurzprofile.%0D%0A%0D%0AEinrichtung%20%2F%20Betrieb%3A%0D%0AStandort%3A%0D%0AGesuchter%20Beruf%20%2F%20Berufsbereich%3A%0D%0AFachkraft%20oder%20Ausbildung%3A%0D%0AGew%C3%BCnschter%20Start%3A%0D%0AInteressante%20Profilnummern%20%28falls%20vorhanden%29%3A%0D%0A%0D%0AWir%20freuen%20uns%20auf%20ein%20pers%C3%B6nliches%20Gespr%C3%A4ch.%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen">Personalbedarf besprechen</a></div>
+        <p class="contact-note">Berlin Gateway · <a id="contactEmail" href="mailto:recruitment@berlingateway.de" style="color:#fff">recruitment@berlingateway.de</a></p>
       </div>
     </section>
   </main>
@@ -809,6 +848,10 @@
     </div>
   </div>
 </footer>
+<nav class="mobile-contact-bar" aria-label="Schnellkontakt">
+  <a class="btn btn--primary" href="tel:+4917684158311">Anrufen</a>
+  <a class="btn btn--outline" href="mailto:recruitment@berlingateway.de?subject=Anfrage%20Fachkr%C3%A4fte%20und%20Ausbildung%20aus%20dem%20Ausland&amp;body=Guten%20Tag%2C%0D%0A%0D%0Awir%20interessieren%20uns%20f%C3%BCr%20Ihre%20internationalen%20Kurzprofile.%0D%0A%0D%0AEinrichtung%20%2F%20Betrieb%3A%0D%0AStandort%3A%0D%0AGesuchter%20Beruf%20%2F%20Berufsbereich%3A%0D%0AFachkraft%20oder%20Ausbildung%3A%0D%0AGew%C3%BCnschter%20Start%3A%0D%0AInteressante%20Profilnummern%20%28falls%20vorhanden%29%3A%0D%0A%0D%0AWir%20freuen%20uns%20auf%20ein%20pers%C3%B6nliches%20Gespr%C3%A4ch.%0D%0A%0D%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen">E-Mail</a>
+</nav>
 <script>
 (function () {
   var sec = document.getElementById('pipeline');
@@ -888,6 +931,18 @@
     var label = function (key, val) { var maps = {branche:{technik:'Technik und Industrie',ata:'Anästhesie und Funktionsdienst',fahrzeug:'Fahrzeugtechnik',pflege:'Pflege'},art:{ausbildung:'Ausbildung',fachkraft:'Fachkraft'}}; return maps[key] && maps[key][val] ? maps[key][val] : val; };
     var soft = function (s) { return esc(s).replace(/Anpassungslehrgang/g, 'Anpassungs&shy;lehrgang').replace(/Aufnahmebereich/g, 'Aufnahme&shy;bereich').replace(/Kenntnisprüfung/g, 'Kenntnis&shy;prüfung').replace(/Langzeitpflege/g, 'Langzeit&shy;pflege').replace(/Zerspanungsmechaniker/g, 'Zerspanungs&shy;mechaniker').replace(/Technikerdiplom/g, 'Techniker&shy;diplom').replace(/Ausbildungsbewerber/g, 'Ausbildungs&shy;bewerber').replace(/Ausbildungsbetriebs/g, 'Ausbildungs&shy;betriebs').replace(/Fahrzeugtechnik/g, 'Fahrzeug&shy;technik').replace(/Funktionsdienst/g, 'Funktions&shy;dienst').replace(/Aufenthalt/g, 'Aufent&shy;halt').replace(/Arbeitgebervermittlung/g, 'Arbeitgeber&shy;vermittlung'); };
     openDlg('Ihre Auswahl im Vergleich', '<div class="cand-scroll"><table><thead><tr><th>Merkmal</th>' + ps.map(function (p) { return '<th>' + esc(p.dataset.code) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return '<tr><th>' + soft(r[0]) + '</th>' + ps.map(function (p) { return '<td>' + soft(label(r[1], p.dataset[r[1]])) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>');
+  };
+  var copyEmail = $('copyContactEmail');
+  if (copyEmail) copyEmail.onclick = function () {
+    var address = $('contactEmail'), status = $('contactCopyStatus'), value = address ? (address.textContent || '').trim() : '';
+    if (!value) { status.textContent = 'Adresse nicht verfügbar'; return; }
+    var fallback = function () {
+      var range = document.createRange(), selection = window.getSelection();
+      range.selectNodeContents(address); selection.removeAllRanges(); selection.addRange(range);
+      status.textContent = 'Adresse markiert – bitte kopieren';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(function () { status.textContent = 'Kopiert'; }, fallback);
+    else fallback();
   };
   $('candX').onclick = function () { $('candDlg').close(); };
   $('candDlg').addEventListener('click', function (e) { if (e.target === $('candDlg')) $('candDlg').close(); });
